@@ -318,6 +318,17 @@ Artifact diff review checklist:
 
 ---
 
+## ❤️ Health & startup verification
+- No HTTP server is exposed by default, so there is no `/health` or `/ready` endpoint.
+- Startup verification (Docker):
+  ```bash
+  docker compose run --rm app python main.py --silent
+  ```
+  You should see `GTAF warmup successful` in the logs and the `You:` prompt. That indicates the app initialized and is ready to accept input.
+- If you need a container health check in orchestration, run a short-lived command that starts in `--silent` mode and watches for the warmup log line (or check `app.log` for the same line).
+
+---
+
 ## 🧭 Handy commands
 - Silent mode:  
   ```bash
