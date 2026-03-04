@@ -59,6 +59,21 @@ Execution path: `User Prompt -> LLM Tool Call -> GTAF Gate -> EXECUTE | DENY -> 
 
 ---
 
+## Health & Startup Check
+1. Start the stack  
+   ```bash
+   docker compose up --build
+   ```
+2. Verify the health endpoint from another terminal  
+   ```bash
+   curl -i http://localhost:8000/health
+   ```
+Expected success:
+- HTTP 200
+- JSON includes `status` with value `"ok"`
+
+---
+
 ## 🌍 Environment (.env)
 ```env
 PLATFORM=mac-os
