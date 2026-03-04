@@ -59,6 +59,30 @@ Execution path: `User Prompt -> LLM Tool Call -> GTAF Gate -> EXECUTE | DENY -> 
 
 ---
 
+## 🩺 Health & startup verification
+- Health endpoint: this is an interactive CLI app and does not expose an HTTP health endpoint.
+- Recommended readiness probe (inside the container):  
+  ```bash
+  docker compose run --rm app python - <<'PY'
+  import os
+  from src.gtaf.runtime_client import GtafRuntimeClient, GtafRuntimeConfig
+
+  config = GtafRuntimeConfig(
+      drc_path=os.getenv("GTAF_DRC_PATH", "/app/gtaf_artifacts/drc.json"),
+      artifacts_dir=os.getenv("GTAF_ARTIFACTS_DIR", "/app/gtaf_artifacts"),
+      scope=os.getenv("GTAF_SCOPE", "local:rachel"),
+      component=os.getenv("GTAF_COMPONENT", "chat-service"),
+      interface=os.getenv("GTAF_INTERFACE", "tool-calls"),
+  )
+  result = GtafRuntimeClient(config).warmup()
+  raise SystemExit(0 if result.ok else 1)
+  PY
+  ```
+  Exits `0` when GTAF artifacts load cleanly; non-zero means startup should be treated as unhealthy.
+- Startup verification: after `python main.py --silent`, expect the log `GTAF warmup successful` and the `You:` prompt. The “Quick Validation” section below includes a full end-to-end check.
+
+---
+
 ## 🌍 Environment (.env)
 ```env
 PLATFORM=mac-os
