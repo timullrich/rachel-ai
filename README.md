@@ -59,6 +59,16 @@ Execution path: `User Prompt -> LLM Tool Call -> GTAF Gate -> EXECUTE | DENY -> 
 
 ---
 
+## ✅ Health & Startup Verification
+- Health endpoint: this app runs as an interactive CLI and does not start an HTTP server, so there is no `/health` endpoint.
+- Startup verification:
+  1. Start in silent mode: `python main.py --silent`
+  2. Confirm the log line `GTAF warmup successful` appears.
+  3. You should see a `You:` prompt; enter a short message to confirm OpenAI connectivity.
+  4. If warmup fails, re-check `GTAF_DRC_PATH` and `GTAF_ARTIFACTS_DIR` in `.env`. Logs also land in `app.log`.
+
+---
+
 ## 🌍 Environment (.env)
 ```env
 PLATFORM=mac-os
