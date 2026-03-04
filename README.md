@@ -57,6 +57,20 @@ Execution path: `User Prompt -> LLM Tool Call -> GTAF Gate -> EXECUTE | DENY -> 
    python main.py            # voice with audio I/O
    ```
 
+## Health & Startup Check
+1. Start the service
+   ```bash
+   docker compose up --build
+   ```
+2. Check the health endpoint
+   ```bash
+   curl -i http://localhost:8000/health
+   ```
+
+Expected success criteria:
+- HTTP 200
+- JSON response includes a `status` field with value `ok`
+
 ---
 
 ## 🌍 Environment (.env)
